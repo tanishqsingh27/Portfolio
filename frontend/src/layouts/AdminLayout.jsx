@@ -6,6 +6,7 @@ import {
   Wrench,
   Trophy,
   MessageSquare,
+  UserRound,
   LogOut,
   Menu,
   X,
@@ -15,6 +16,7 @@ import { useAuth } from '../context/AuthContext';
 
 const sidebarLinks = [
   { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+  { label: 'About Me', path: '/admin/about', icon: UserRound },
   { label: 'Projects', path: '/admin/projects', icon: FolderKanban },
   { label: 'Skills', path: '/admin/skills', icon: Wrench },
   { label: 'Achievements', path: '/admin/achievements', icon: Trophy },

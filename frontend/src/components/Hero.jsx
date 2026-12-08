@@ -1,88 +1,96 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, Contact, Download, Mail, Code2, Globe } from 'lucide-react';
-
-const iconMap = {
-  GitHub: Code2,
-  LinkedIn: Contact,
-  LeetCode: Code2,
-  GeeksforGeeks: Globe,
-  Email: Mail,
-};
-
-export default function Hero({ about, socialLinks, onDownloadResume }) {
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  Download,
+  Code2,
+  Globe,
+  Mail,
+  Contact,
+} from "lucide-react";
+const icons = { GitHub: Code2, LinkedIn: Contact, Email: Mail };
+export default function Hero({ socialLinks, onDownloadResume }) {
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative pt-16">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-violet/10 rounded-full blur-3xl" />
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+    <section id="hero" className="portfolio-hero">
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-inner">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-          <img
-            src="/assets/tanishq-kumar.png"
-            alt="Tanishq Kumar"
-            className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top mx-auto mb-7 ring-4 ring-accent/30 shadow-2xl shadow-accent/20"
-          />
-          <p className="text-accent font-medium mb-4">Welcome to my portfolio</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
-            {about?.heroTitle || "Hi, I'm Tanishq Kumar"}
-          </h1>
-          <h2 className="text-xl sm:text-2xl text-gray-300 mb-6">
-            {about?.heroSubtitle || 'Computer Science Engineering Student & Full-Stack Developer'}
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto mb-8 text-lg">
-            {about?.heroDescription ||
-              'I build practical full-stack applications, backend systems and software solutions using modern technologies.'}
+          <p className="eyebrow">
+            <span className="status-dot" /> FULL-STACK DEVELOPER · CS STUDENT
           </p>
-
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <h1>
+            Tanishq Kumar
+            <span className="hero-statement">
+              Ideas into code.
+              <br />
+              <em>Code into impact.</em>
+            </span>
+          </h1>
+          <p className="hero-copy">
+            I build thoughtful web experiences, dependable backends, and
+            AI-powered tools. Fourth-year Computer Science student at NIE,
+            Mysore.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-8">
             <a href="#projects" className="btn-primary">
-              View Projects
+              Explore my work <ArrowUpRight size={18} />
             </a>
             <button onClick={onDownloadResume} className="btn-secondary">
-              <Download size={18} />
-              Download Resume
+              <Download size={17} /> Résumé
             </button>
-            <a href="#contact" className="btn-secondary">
-              <Mail size={18} />
-              Contact Me
-            </a>
           </div>
-
-          <div className="flex justify-center gap-4">
+          <div className="hero-socials">
             {socialLinks
-              ?.filter((link) => link.platform !== 'Email')
+              ?.filter((link) => link.platform !== "Email")
               .map((link) => {
-                const Icon = iconMap[link.platform] || Globe;
+                const Icon = icons[link.platform] || Globe;
                 return (
                   <a
                     key={link.id}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-lg glass hover:bg-white/10 transition-colors"
-                    aria-label={link.platform}
                   >
-                    <Icon size={20} />
+                    <Icon size={16} />
+                    {link.platform}
+                    <ArrowUpRight size={13} />
                   </a>
                 );
               })}
           </div>
         </motion.div>
-
-        <motion.a
-          href="#about"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-gray-500 hover:text-white transition-colors"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
+        <motion.div
+          className="portrait-composition"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
         >
-          <ArrowDown size={24} />
-        </motion.a>
+          <div className="portrait-frame">
+            <img src="/assets/tanishq-kumar.png" alt="Tanishq Kumar" />
+            <div className="portrait-caption">
+              <span>THE PERSON BEHIND THE CODE</span>
+              <strong>
+                Curious by nature.
+                <br />
+                Builder by choice.
+              </strong>
+            </div>
+          </div>
+          <div className="portrait-note">
+            <span className="status-dot" /> React / Spring Boot / MongoDB
+          </div>
+        </motion.div>
+      </div>
+      <div className="hero-bottom">
+        <span>BACKEND LOGIC. FRONTEND CRAFT.</span>
+        <a href="#projects">
+          Discover selected work <ArrowDown size={16} />
+        </a>
+        <span>MYSORE, INDIA</span>
       </div>
     </section>
   );

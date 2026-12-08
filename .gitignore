@@ -1,0 +1,9 @@
+# Local and generated files
+backend/target/
+backend/.idea/
+artifacts/
+.vercel/
+.env
+.env.*
+!.env.example
+backend/backend-admin-password.txt

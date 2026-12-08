@@ -54,7 +54,12 @@ export default function Contact() {
             <div className="mb-4 p-4 rounded-lg bg-red-500/20 text-red-400 text-sm text-center">{error}</div>
           )}
 
-          <form onSubmit={handleSubmit} className="glass rounded-2xl p-8 space-y-4">
+          {import.meta.env.VITE_STATIC_SITE === 'true' ? (
+            <div className="glass rounded-2xl p-8 text-center">
+              <p className="text-gray-400 mb-6">Have a project in mind or an opportunity to share? I would love to hear from you.</p>
+              <a href="mailto:tanishqkumar3875@gmail.com" className="btn-primary"><Mail size={18} /> Let's talk</a>
+            </div>
+          ) : <form onSubmit={handleSubmit} className="glass rounded-2xl p-8 space-y-4">
             <input
               type="text"
               placeholder="Name"
@@ -91,7 +96,7 @@ export default function Contact() {
               <Send size={18} />
               {loading ? 'Sending...' : 'Send Message'}
             </button>
-          </form>
+          </form>}
         </motion.div>
       </div>
     </section>

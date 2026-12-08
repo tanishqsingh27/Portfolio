@@ -40,13 +40,6 @@ export default function HomePage() {
       }
       return next;
     });
-  const about = about;
-  const skills = skills;
-  const projects = projects;
-  const achievements = achievements;
-  const education = education;
-  const socialLinks = socialLinks;
-  const resume = resume;
 
   const handleDownloadResume = () => {
     if (resume?.fileUrl) {

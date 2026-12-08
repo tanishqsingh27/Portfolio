@@ -32,14 +32,6 @@
   .input-field {
     @apply w-full px-4 py-3 rounded-lg bg-dark-card border border-dark-border text-white placeholder-gray-500 focus:outline-none focus:border-accent transition-colors;
   }
-
-  .admin-card {
-    @apply bg-white rounded-xl border border-gray-200 shadow-sm p-6;
-  }
-
-  .admin-input {
-    @apply w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm text-gray-900;
-  }
 }
 /* Public portfolio: quiet surfaces, expressive typography, project-first layout. */
 :root {
@@ -712,7 +704,7 @@ section[id] {
     padding: 13px;
   }
 }
-/* Theme is scoped to the public page so the admin dashboard stays independent. */
+/* Portfolio light and dark palettes. */
 .portfolio-shell {
   min-height: 100vh;
   background: #0b0e0c;
@@ -896,4 +888,8 @@ section[id] {
     transition: none;
   }
 }
-[data-theme="light"] nav a.bg-clip-text { background: none; color: #48682b; -webkit-text-fill-color: #48682b; }
+[data-theme="light"] nav a.bg-clip-text {
+  background: none;
+  color: #48682b;
+  -webkit-text-fill-color: #48682b;
+}

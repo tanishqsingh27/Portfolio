@@ -1,16 +1,15 @@
-# React + Vite
+# Tanishq Kumar — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A static React + Vite portfolio deployed on Vercel. No backend, database, API keys, or environment variables are required.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From this directory, run `npm ci` and `npm run dev`. Use `npm run build` for a production build and `npm run lint` for code checks.
 
-## React Compiler
+## Update content
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Edit `src/data/portfolio.js` for projects, skills, education, achievements, and links. Project images and the résumé are stored in `public/assets/`. Contact links open the visitor's email app.
 
-## Expanding the Oxlint configuration
+## Deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Vercel imports the repository root using `../vercel.json`. Push to `main` to publish updates automatically. The admin dashboard and database-backed contact form have been removed; portfolio content is maintained in source control.

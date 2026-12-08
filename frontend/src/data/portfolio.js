@@ -1,4 +1,4 @@
-export const fallbackAbout = {
+export const about = {
   heroTitle: "Hi, I'm Tanishq Kumar",
   heroSubtitle: "Computer Science Student & Full-Stack Developer",
   heroDescription:
@@ -7,7 +7,7 @@ export const fallbackAbout = {
     "I am a fourth-year Computer Science student with strong foundations in data structures, algorithms, object-oriented programming, and full-stack development. I enjoy turning ideas into useful products, from dependable REST APIs to polished web experiences.\n\nI am pursuing a B.E. in Computer Science and Engineering at The National Institute of Engineering, Mysore, with a 9.175 CGPA through my sixth semester. I have solved 350+ coding problems and am especially interested in backend engineering, AI-enabled products, and software systems that make everyday work easier.",
 };
 
-export const fallbackSkills = [
+export const skills = [
   ["C", "Languages"],
   ["Java", "Languages"],
   ["Python", "Languages"],
@@ -37,7 +37,7 @@ export const fallbackSkills = [
   category,
 }));
 
-export const fallbackProjects = [
+export const projects = [
   {
     id: "cinenext",
     title: "CineNext",
@@ -99,28 +99,7 @@ export const fallbackProjects = [
     status: "Completed",
     featured: true,
   },
-
 ];
-
-// The supplied résumé is the latest editorial baseline. Retain CMS IDs,
-// repository links, images, and additional projects when refreshing known entries.
-export function mergeLatestProjects(projects = []) {
-  const matches = (project, latest) =>
-    project.title?.toLowerCase() === latest.title.toLowerCase() ||
-    (latest.id === "cravego" && project.title === "Food Delivery Platform");
-  return [
-    ...fallbackProjects.map((latest) => {
-      const saved = projects.find((project) => matches(project, latest));
-      return { ...saved, ...latest, id: saved?.id || latest.id };
-    }),
-    ...projects
-      .filter(
-        (project) =>
-          !fallbackProjects.some((latest) => matches(project, latest)),
-      )
-      .map((project) => ({ ...project, featured: false })),
-  ];
-}
 
 export const owaspAchievement = {
   id: "owasp-core",
@@ -129,21 +108,7 @@ export const owaspAchievement = {
   description: "OWASP National Institute of Engineering Student Chapter",
 };
 
-export function mergeLatestAchievements(achievements = []) {
-  const existing = achievements.find(
-    (item) =>
-      item.id === owaspAchievement.id || /owasp/i.test(item.description || ""),
-  );
-  return existing
-    ? achievements.map((item) =>
-        item === existing
-          ? { ...item, ...owaspAchievement, id: item.id }
-          : item,
-      )
-    : [...achievements, owaspAchievement];
-}
-
-export const fallbackAchievements = [
+export const achievements = [
   owaspAchievement,
   {
     id: "coding",
@@ -157,7 +122,7 @@ export const fallbackAchievements = [
   },
 ];
 
-export const fallbackEducation = [
+export const education = [
   {
     id: "nie",
     institution: "The National Institute of Engineering, Mysore",
@@ -174,7 +139,7 @@ export const fallbackEducation = [
   },
 ];
 
-export const fallbackSocialLinks = [
+export const socialLinks = [
   {
     id: "github",
     platform: "GitHub",
@@ -183,4 +148,4 @@ export const fallbackSocialLinks = [
   { id: "email", platform: "Email", url: "mailto:tanishqkumar3875@gmail.com" },
 ];
 
-export const fallbackResume = { fileUrl: "/assets/tanishq-kumar-resume.pdf" };
+export const resume = { fileUrl: "/assets/tanishq-kumar-resume.pdf" };

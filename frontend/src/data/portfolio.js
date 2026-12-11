@@ -41,6 +41,7 @@ export const projects = [
   {
     id: "cinenext",
     title: "CineNext",
+    liveUrl: "https://cine-next.vercel.app/",
     imageUrl: "/assets/projects/cinenext.png",
     githubUrl: "https://github.com/tanishqsingh27/CineNext",
     category: "Full-stack movie booking",
@@ -61,6 +62,7 @@ export const projects = [
   {
     id: "cravego",
     title: "CraveGo",
+    liveUrl: "https://foodies-tanishq.vercel.app/",
     githubUrl: "https://github.com/tanishqsingh27/Food_Delivery",
     imageUrl: "/assets/projects/cravego.png",
     category: "Full-stack food delivery",

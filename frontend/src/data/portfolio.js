@@ -150,4 +150,4 @@ export const socialLinks = [
   { id: "email", platform: "Email", url: "mailto:tanishqkumar3875@gmail.com" },
 ];
 
-export const resume = { fileUrl: "/assets/tanishq-kumar-resume.pdf" };
+export const resume = { fileUrl: "https://drive.google.com/file/d/1I6ia7riPSJyRctfxqM8MRJEJmU3A_4Rx/view?usp=drive_link" };

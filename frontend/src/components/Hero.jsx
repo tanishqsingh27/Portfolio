@@ -40,7 +40,7 @@ export default function Hero({ socialLinks, onDownloadResume }) {
               Explore my work <ArrowUpRight size={18} />
             </a>
             <button onClick={onDownloadResume} className="btn-secondary">
-              <Download size={17} /> Résumé
+              <Download size={17} /> Resume
             </button>
           </div>
           <div className="hero-socials">

@@ -43,7 +43,7 @@ export default function HomePage() {
 
   const handleDownloadResume = () => {
     if (resume?.fileUrl) {
-      window.open(resume.fileUrl, "_blank");
+      window.open(resume.fileUrl, "_blank", "noopener,noreferrer");
     } else {
       document
         .getElementById("contact")
